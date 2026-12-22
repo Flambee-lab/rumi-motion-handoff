@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rumi · Onboarding · V2 002</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="onboarding/rumi-tab.svg">
+<link rel="stylesheet" href="onboarding/style.css">
+<main class="boot">
+  <div id="backgroundHost" aria-hidden="true" hidden></div>
+  <div id="light"></div>
+  <canvas id="grain" width="402" height="874" aria-hidden="true"></canvas>
+  <header aria-hidden="true">9:41<i></i><span><img src="src/assets/phone/signal.svg" alt=""><img src="src/assets/phone/wifi.svg" alt=""><img src="src/assets/phone/battery.svg" alt=""></span></header>
+  <section id="welcome" inert>
+    <div id="orb"><canvas width="512" height="512"></canvas></div>
+    <div id="intro"><h1>Welcome to <span class="rumi-light">Rumi</span></h1>
+    <p>I’m your personal health assistant. I’ll get to know you and quietly help with your everyday health details.</p></div>
+    <button id="begin" class="cta">Let’s begin</button>
+    <div class="indicator"></div>
+  </section>
+  <section id="details" inert>
+    <button id="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div id="prompt"><div id="step" hidden>Step <strong>4</strong> of 4</div><h1>Let’s get started</h1><p>We’ll text you a code to confirm it’s you.</p></div>
+    <form novalidate>
+      <div id="phoneFields">
+      <label for="number">Phone Number</label>
+      <input id="number" type="tel" inputmode="none" autocomplete="off" aria-describedby="error" maxlength="25">
+      <span id="error" role="alert"></span>
+      <div id="legal">By tapping ‘Continue,’ you agree to Rumi’s <u>Terms of Service</u> and <u>SMS Terms</u>, and acknowledge the <u>Privacy Policy</u>.</div>
+      </div>
+      <div id="codeFields" hidden>
+        <label for="code">Verification code</label>
+        <div id="slots">
+          <div aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <input id="code" type="text" autocomplete="one-time-code" inputmode="none" aria-describedby="feedback" spellcheck="false">
+        </div>
+        <div id="feedback" role="status"></div>
+        <button type="button" id="resend">Resend code</button>
+      </div>
+      <div id="cityFields" hidden>
+        <label for="city">City, State</label>
+        <input id="city" aria-describedby="result" inputmode="none" autocomplete="off" maxlength="80">
+        <div id="result" role="status"></div>
+      </div>
+      <div id="actions">
+        <button id="skip" type="button" hidden>Skip</button>
+        <button class="cta" id="next" aria-disabled="true">Continue</button>
+      </div>
+    </form>
+    <div class="indicator"></div>
+    <div id="keyboard" aria-label="Phone keypad">
+      <button type="button" id="suggest">+1 (215) 391-2220</button>
+      <div id="rows"></div>
+      <div class="foot" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12"/><path d="M7 16q7 12 14 0M10 10v2m8-2v2"/></svg><svg width="26" height="28" viewBox="0 0 26 28"><rect x="9" y="2" width="8" height="16" rx="4"/><path d="M5 13a8 8 0 0 0 16 0m-8 8v5m-4 0h8"/></svg></div>
+    </div>
+  </section>
+  <section id="home" inert aria-label="Rumi home">
+    <img id="wordmark" src="onboarding/rumi.svg" alt="Rumi">
+    <div id="conversation" role="log" aria-label="Conversation"></div>
+    <div id="topics" hidden>
+      <button>Help me prepare for a visit</button>
+      <button>Find a pharmacy</button>
+    </div>
+    <div id="composer">
+      <button id="more" aria-label="Conversation starters" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      <input id="message" aria-label="Message Rumi" placeholder="Say anything..." maxlength="500" inputmode="none" autocomplete="off">
+      <button id="send" aria-label="Voice">
+        <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path id="sound" d="M4 10v4m4-7v10m4-14v18m4-15v12m4-8v4"/>
+          <path id="arrow" d="M12 20V4m-7 7 7-7 7 7"/>
+        </svg>
+      </button>
+    </div>
+    <div id="voicePanel" hidden>
+      <button id="mute" aria-label="Mute microphone" aria-pressed="false"><img src="src/assets/phone/mic-resolved.svg" alt=""></button>
+      <button id="endVoice" aria-label="Return to chat" title="Return to chat"><img src="src/assets/phone/end.svg" alt=""></button>
+    </div>
+    <nav aria-label="Main">
+      <button aria-current="page"><img src="onboarding/rumi-tab.svg" alt="">Rumi</button>
+      <button><img src="src/assets/phone/health-resolved.svg" alt="">My Data</button>
+      <button><img src="src/assets/phone/account-resolved.svg" alt="">Account</button>
+    </nav>
+  </section>
+  <div id="sms" role="status" aria-live="polite">
+    <span class="bubble" aria-hidden="true"></span>
+    <div><strong>Rumi</strong><small>now</small><p></p></div>
+  </div>
+</main>
+<div id="demoNotice" role="status" aria-live="polite" aria-atomic="true"></div>
+<aside lang="en">
+  <span lang="en" id="speedLabel">Background Gradients Speed</span>
+  <fieldset id="backgroundSpeed" aria-labelledby="speedLabel">
+    <label><input type="radio" name="gradientSpeed" value="0.25"><span>0.25×</span></label>
+    <label><input type="radio" name="gradientSpeed" value="0.5"><span>0.5×</span></label>
+    <label><input type="radio" name="gradientSpeed" value="1" checked><span>1×</span></label>
+    <label><input type="radio" name="gradientSpeed" value="1.5"><span>1.5×</span></label>
+    <label><input type="radio" name="gradientSpeed" value="2"><span>2×</span></label>
+    <label><input type="radio" name="gradientSpeed" value="4"><span>4×</span></label>
+  </fieldset>
+  <button id="motion" aria-label="Reduce motion" title="Reduce motion" aria-pressed="false">Ⅱ</button>
+  <button id="replay" aria-label="Restart" title="Restart">↻</button>
+</aside>
+<script src="onboarding/orb.js"></script>
+<script src="../backgrounds/v5.1/rumi-backgrounds.js"></script>
+<script src="onboarding/motion.js"></script>
+<!-- libphonenumber-js 1.13.18, local metadata for offline validation -->
+<script src="onboarding/vendor/libphonenumber-js/bundle/libphonenumber-max.js"></script>
+<script src="onboarding/flow.js"></script>
+<script src="onboarding/home.js"></script>
+<script src="onboarding/session.js"></script>
+</html>
